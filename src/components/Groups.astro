@@ -1,0 +1,136 @@
+---
+// Groups on the age scale 2→6 (R-002): one row per group, same order of facts — name, age, up to 12 children.
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { groups, phone } from "../data/site";
+---
+<Section id="groups" rec="R-002,W-R002" class="sec groups">
+  <div class="band">
+    <div class="container">
+      <Photo name="klas" widths={[640, 1024, 1600, 2048]} ratio={[2048, 1365]} sizes="(min-width: 1340px) 1240px, 92vw" eager alt="Світла кімната садочка: вихователька нахилилась до п'ятьох малюків за столом, на вікні осінні аплікації" pos="50% 62%" />
+    </div>
+  </div>
+  <div class="container">
+    <div class="sec__head">
+      <h2>Чотири групи&nbsp;— від 2 до 6 років</h2>
+      <p class="lede">До 12 дітей у кожній групі. Дитину рівно трьох років зазвичай чекають у «Смайликах» — точну групу підкажемо телефоном.</p>
+    </div>
+
+    <ol class="scale">
+      {groups.map((g, i) => (
+        <li id={`group-${g.key}`} class:list={["grp", `grp--${g.key}`, i % 2 ? "grp--b" : "grp--a"]}>
+          <div class="grp__rail" aria-hidden="true">
+            <span class="grp__fill"></span>
+            <span class="grp__from" data-v={g.from}></span>
+            {i === groups.length - 1 && <span class="grp__to" data-v={g.to}></span>}
+          </div>
+          <div class="grp__text">
+            <h3>{g.name}</h3>
+            <p class="grp__meta"><span>{g.ages}</span><span>до 12 дітей</span></p>
+            <p class="grp__fact">{g.text}</p>
+            <div class="grp__links">
+              <a class="go" href={phone.href}><Icon name="phone" size={20} />Зателефонувати</a>
+              <FutureLink note="Розділ у розробці">Детальніше про групу</FutureLink>
+            </div>
+          </div>
+          <div class="grp__media" data-reveal>
+            <Photo name={g.photo.name} widths={[384, 560, 768]} ratio={[1, 1]} alt={g.photo.alt} sizes={i % 2 ? "(min-width: 1024px) 320px, 60vw" : "(min-width: 1024px) 460px, 80vw"} />
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</Section>
+
+<style>
+  .groups { padding-top: 0; }
+  .band { position: relative; margin-bottom: var(--section); }
+  .band :global(.photo) { aspect-ratio: 4 / 3; max-height: 420px; }
+  @media (min-width: 768px) {
+    .band::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 96px; background: var(--sun); }
+    .band .container { position: relative; }
+    .band :global(.photo) { aspect-ratio: 21 / 9; max-height: none; }
+  }
+  @media (min-width: 1024px) {
+    .band::before { height: 140px; }
+    .band :global(.photo) { aspect-ratio: 1240 / 520; }
+  }
+  .scale { list-style: none; margin: 0; padding: 0; }
+  .grp {
+    --rail: 40px; --pb: var(--s6);
+    position: relative; isolation: isolate; display: grid; grid-template-columns: var(--rail) minmax(0, 1fr);
+    column-gap: var(--s3); row-gap: var(--s4); padding-bottom: var(--pb);
+  }
+  .grp--sonechka { --c: var(--g-sonechka); }
+  .grp--smaylyky { --c: var(--g-smaylyky); }
+  .grp--veselyata { --c: var(--g-veselyata); }
+  .grp--rozumnyky { --c: var(--g-rozumnyky); --pb: var(--s5); }
+
+  /* Selected from the hero ruler: pale row behind and a wider bar (opacity/transform only). */
+  .grp::before {
+    content: ""; position: absolute; inset: calc(var(--s3) * -1) calc(var(--s3) * -1) var(--s3) calc(var(--rail) + var(--s1));
+    background: var(--sun-pale); border-radius: var(--radius-lg); opacity: 0; z-index: -1;
+    transition: opacity 300ms var(--ease-out);
+  }
+  .grp:target::before { opacity: 1; }
+  .grp:target .grp__fill { transform: scaleX(1.6); }
+  .grp:target .grp__meta span + span { background: var(--paper); }
+
+  .grp__rail { grid-row: 1 / span 2; position: relative; margin-bottom: calc(var(--pb) * -1); }
+  .grp__fill {
+    position: absolute; top: 0; bottom: 0; right: 0; width: 12px; background: var(--c);
+    transform-origin: right center; transition: transform 300ms var(--ease-out);
+  }
+  .grp--sonechka .grp__fill { border-radius: 6px 6px 0 0; }
+  .grp--rozumnyky .grp__fill { border-radius: 0 0 6px 6px; }
+  .grp__from, .grp__to {
+    position: absolute; right: 18px; font: 800 1.5rem/1 var(--face-display); letter-spacing: -0.03em;
+  }
+  .grp__from { top: -2px; }
+  .grp__to { bottom: -2px; }
+  .grp__from::after, .grp__to::after { content: attr(data-v); }
+  .grp__from::before, .grp__to::before { content: ""; position: absolute; right: -18px; width: 12px; height: 2px; background: var(--ink); }
+  .grp__from::before { top: 2px; }
+  .grp__to::before { bottom: 2px; }
+
+  .grp__text { display: grid; gap: var(--s2); align-content: start; max-width: 34rem; }
+  h3 { font-size: var(--fs-h2); font-weight: 800; }
+  .grp__meta { display: flex; flex-wrap: wrap; gap: var(--s1); }
+  .grp__meta span { display: inline-flex; align-items: center; min-height: 32px; padding: 0 var(--s2); border-radius: 8px; background: var(--sun); font-weight: 600; font-size: var(--fs-sm); }
+  .grp__meta span + span { background: var(--sun-pale); }
+  .grp__fact { color: var(--ink-soft); }
+  .grp__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s4); }
+
+  .grp__media { grid-column: 2; max-width: 560px; }
+  .grp__media :global(.photo) { aspect-ratio: 1; }
+  .grp--b .grp__media { width: 72%; }
+
+  @media (min-width: 768px) {
+    .grp { --rail: 72px; column-gap: var(--s5); }
+    .grp__from, .grp__to { font-size: 2.5rem; right: 24px; }
+    .grp__from::before, .grp__to::before { right: -24px; width: 18px; }
+  }
+  /* Desktop: rail | text | photo, photos alternate size and side. */
+  @media (min-width: 1024px) {
+    .grp {
+      --rail: 120px;
+      grid-template-columns: var(--rail) minmax(0, 1fr) minmax(0, 1fr);
+      --pb: var(--s7); column-gap: var(--s6); align-items: center;
+    }
+    .grp::before { inset: calc(var(--s4) * -1) calc(var(--s4) * -1) var(--s5) calc(var(--rail) + var(--s4)); }
+    .grp--rozumnyky { --pb: var(--s5); }
+    .grp__rail { grid-row: 1; align-self: stretch; }
+    .grp__fill { width: 16px; }
+    .grp__from, .grp__to { font-size: var(--fs-num); right: 32px; }
+    .grp__from::before, .grp__to::before { right: -32px; width: 22px; }
+    .grp__text { grid-column: 2; grid-row: 1; }
+    .grp__media { grid-column: 3; grid-row: 1; width: 100%; max-width: 460px; justify-self: end; }
+    .grp--b .grp__text { grid-column: 3; padding-left: var(--s4); }
+    .grp--b .grp__media { grid-column: 2; width: 320px; justify-self: start; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .grp::before, .grp__fill { transition: none; }
+  }
+</style>

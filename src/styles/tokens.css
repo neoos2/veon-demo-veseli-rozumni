@@ -1,0 +1,67 @@
+/* Hallmark · shape: single page, anchors · genre: playful · theme: custom · job: visit · idea: "Ростомір: сторінка вимірює дитину роками — від Сонечка до Розумника" · vibe: "сонячно, ясно, тепло, без мультяшності"
+ * paper: light #FFFFFF, поле #FFDF4F · accent: #2347A0 · display: Geologica · body: Commissioner · hero: сонячне поле, H1 ліворуч, вертикальний ростомір віку праворуч, фото класу нижче · nav: біла закріплена смуга з якорями і телефоном · footer: білий, лого, адреси, телефон, соцмережі · imagery: client photos · signature: шкала віку 2→6, що веде до своєї групи
+ * surface: absolute · axes: light/geometric-sans/chromatic-yellow · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: photos (768 px originals), shown no wider than 560 px, the only wide frame is the class photo */
+/* Hallmark · waive 7b · design/concept.md palette lists #FFFFFF as paper and as text on the ink band · white is the client paper next to the sun field, the logo and the client photos read best on clean white */
+/* Hallmark · waive 59 · concept.md hero: the class photo peeks from under the sun field on the first screen · the photo band of the groups section continues the sun field on purpose, every other gap between sections is 120px or more */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* palette */
+  --sun: #FFDF4F;
+  --sun-pale: #FFF6CC;
+  --blue: #2347A0;
+  --ink: #1C1D5C;
+  --ink-soft: #4B4D78;
+  --paper: #FFFFFF;
+  --rule: #8A88A8;
+  --g-sonechka: #F08A24;
+  --g-smaylyky: #4DB862;
+  --g-veselyata: #29A9C9;
+  --g-rozumnyky: #2347A0;
+
+  /* roles (used by the base) */
+  --color-bg: var(--paper);
+  --color-text: var(--ink);
+  --color-accent: var(--blue);
+
+  /* type */
+  --face-display: "Geologica", "Arial", sans-serif;
+  --face-body: "Commissioner", "Segoe UI", "Arial", sans-serif;
+  --font-display: var(--face-display);
+  --font-body: var(--face-body);
+  --fs-sm: 0.9375rem;                          /* 15 */
+  --fs-base: 1.125rem;                         /* 18 */
+  --fs-lg: 1.5rem;                             /* 24 */
+  --fs-h2: clamp(2rem, 1.4rem + 2.4vw, 3rem);  /* 32–48 */
+  --fs-h1: clamp(2.25rem, 1rem + 4.9vw, 5.25rem); /* 36–84 */
+  --fs-num: clamp(2.5rem, 2rem + 1.6vw, 4rem); /* 40–64, age and price figures */
+
+  /* space (multiples of 4/8) */
+  --s1: 0.5rem;   /* 8 */
+  --s2: 0.75rem;  /* 12 */
+  --s3: 1rem;     /* 16 */
+  --s4: 1.5rem;   /* 24 */
+  --s5: 2rem;     /* 32 */
+  --s6: 3rem;     /* 48 */
+  --s7: 4.5rem;   /* 72 */
+  --s8: 7.5rem;   /* 120 */
+  --section: var(--s7);
+  --gutter: 1.25rem;
+  --space: var(--gutter);
+  --container: 1240px;
+  --header-h: 56px;
+
+  /* shape and motion */
+  --radius: 14px;
+  --radius-lg: 24px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+  --dur-fast: 160ms;
+  --shift: 8px;
+}
+@media (min-width: 768px) {
+  :root { --gutter: 2rem; --shift: 16px; }
+}
+@media (min-width: 1024px) {
+  :root { --section: var(--s8); --gutter: 3rem; --header-h: 64px; }
+}

@@ -1,0 +1,46 @@
+---
+// Homepage of «Веселі та Розумні» — concept «Ростомір» (design/concept.md). Sections: hero, groups, day, story, social, visit.
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Groups from "../components/Groups.astro";
+import Day from "../components/Day.astro";
+import Story from "../components/Story.astro";
+import Social from "../components/Social.astro";
+import Visit from "../components/Visit.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/ui.css";
+import { phone, email, socials } from "../data/site";
+
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "ChildCare",
+  name: "Веселі та Розумні",
+  description: "Приватний садочок у Львові: половина дня англійською, 4 групи від 2 до 6 років, до 12 дітей у групі.",
+  foundingDate: "2013-10-04",
+  telephone: phone.href.replace("tel:", ""),
+  email,
+  logo: "logo-400.webp",
+  sameAs: [socials.instagram, socials.facebook, socials.youtube],
+  location: [
+    { "@type": "Place", name: "Кармалюка, 6", address: { "@type": "PostalAddress", streetAddress: "вул. Кармалюка, 6", addressLocality: "Львів", addressCountry: "UA" } },
+    { "@type": "Place", name: "Замарстинівська, 170б", address: { "@type": "PostalAddress", streetAddress: "вул. Замарстинівська, 170б", addressLocality: "Львів", addressCountry: "UA" } },
+  ],
+};
+---
+<Base
+  lang="uk"
+  title="Приватний садочок у Львові з англійською — Веселі та Розумні"
+  description="Садочок у Львові з 2013 року: половина дня англійською, 4 групи від 2 до 6 років, до 12 дітей. Кармалюка, 6 і Замарстинівська, 170б. Телефонуйте."
+  mainRec="R-004,GA-R002,MA-R002,W-R004"
+>
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Groups />
+  <Day />
+  <Story />
+  <Social />
+  <Visit />
+  <Footer slot="footer" />
+</Base>

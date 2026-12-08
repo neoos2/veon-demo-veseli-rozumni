@@ -1,0 +1,49 @@
+---
+// Instagram (R-006): daily life and the parents' reviews in the «Відгуки» highlight. No reviews are written on the page.
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+import { socials } from "../data/site";
+---
+<Section id="social" rec="R-006,GA-R004,MA-R004,W-R006" class="sec social">
+  <div class="container social__grid">
+    <div class="social__copy">
+      <h2>Щодня&nbsp;— в Instagram</h2>
+      <p class="social__count"><span>5 684</span> читачі стежать за днями садочка</p>
+      <p class="lede">Заняття, прогулянки, дитячі роботи. Відгуки батьків — у хайлайті Instagram «Відгуки».</p>
+      <div class="social__actions">
+        <a class="btn btn--ink" href={socials.instagram} target="_blank" rel="noopener"><Icon name="instagram" />Відгуки в Instagram</a>
+        <a class="go" href={socials.facebook} target="_blank" rel="noopener"><Icon name="facebook" size={20} />Сторінка у Facebook</a>
+      </div>
+    </div>
+    <div class="social__shots">
+      <div class="shot shot--tall" data-reveal><Photo name="zyma" widths={[480, 720, 960]} ratio={[3, 4]} alt="Діти в зимових комбінезонах граються на снігу" sizes="(min-width: 1024px) 300px, 45vw" /></div>
+      <div class="shot shot--wide" data-reveal style="--reveal-delay:80ms"><Photo name="delfiny" widths={[480, 720, 960]} ratio={[4, 3]} alt="Розфарбовані дитячі роботи — паперові дельфіни на столі" sizes="(min-width: 1024px) 340px, 50vw" /></div>
+      <div class="shot shot--sq" data-reveal style="--reveal-delay:160ms"><Photo name="kalendar" widths={[384, 560]} ratio={[1, 1]} alt="Дитина з вихователькою клеїть наліпку на календар відвідування" sizes="(min-width: 1024px) 240px, 40vw" /></div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .social__grid { display: grid; gap: var(--s6); }
+  .social__copy { display: grid; gap: var(--s4); align-content: center; justify-items: start; }
+  .social__count { font-size: var(--fs-base); max-width: 22ch; }
+  .social__count span { display: block; font: 800 var(--fs-num)/1 var(--face-display); letter-spacing: -0.04em; }
+  .social__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3) var(--s4); }
+  .social__shots {
+    display: grid; gap: var(--s3);
+    grid-template-columns: 1.1fr 1fr; grid-template-areas: "tall wide" "tall sq";
+    align-items: start;
+  }
+  .shot--tall { grid-area: tall; }
+  .shot--wide { grid-area: wide; }
+  .shot--sq { grid-area: sq; width: 78%; }
+  .shot--tall :global(.photo) { aspect-ratio: 3 / 4; }
+  .shot--wide :global(.photo) { aspect-ratio: 4 / 3; }
+  .shot--sq :global(.photo) { aspect-ratio: 1; }
+  @media (min-width: 1024px) {
+    .social__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s4); align-items: center; }
+    .social__copy { grid-column: 1 / span 5; }
+    .social__shots { grid-column: 7 / span 6; gap: var(--s4); }
+  }
+</style>

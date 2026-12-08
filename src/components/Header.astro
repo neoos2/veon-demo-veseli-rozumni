@@ -1,0 +1,142 @@
+---
+// Fixed white header: logo → #top, anchors to the homepage blocks, phone always one tap away (R-005).
+import Icon from "./Icon.astro";
+import { phone } from "../data/site";
+
+const links = [
+  { href: "#groups", label: "Групи" },
+  { href: "#day", label: "День" },
+  { href: "#story", label: "Про нас" },
+  { href: "#visit", label: "Адреси і ціни" },
+];
+---
+<header class="hdr" data-rec="R-005,GA-R003,MA-R003,W-R005">
+  <div class="hdr__in container">
+    <a class="hdr__brand" href="#top" aria-label="Веселі та Розумні — на початок сторінки">
+      <img src="logo-128.webp" srcset="logo-128.webp 128w, logo-256.webp 256w" sizes="60px" width="128" height="120" alt="" />
+      <span class="hdr__name">Веселі та Розумні<small>садочок у Львові</small></span>
+    </a>
+
+    <nav class="hdr__nav" id="site-nav" aria-label="Розділи сторінки">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+      <a class="hdr__menu-call" href={phone.href}>
+        <Icon name="phone" />
+        <span>Зателефонувати <b>{phone.label}</b></span>
+      </a>
+    </nav>
+
+    <a class="hdr__call" href={phone.href}>
+      <Icon name="phone" size={20} />
+      <span class="hdr__call-text">Зателефонувати</span>
+    </a>
+    <a class="hdr__icon hdr__icon--call" href={phone.href} aria-label={`Зателефонувати: ${phone.label}`}>
+      <Icon name="phone" />
+    </a>
+    <button class="hdr__icon hdr__toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Меню">
+      <span class="hdr__toggle-open"><Icon name="menu" /></span>
+      <span class="hdr__toggle-close"><Icon name="close" /></span>
+    </button>
+  </div>
+</header>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>(".hdr__toggle");
+  const nav = document.getElementById("site-nav");
+  if (btn && nav) {
+    const set = (open: boolean, focusBack = false) => {
+      btn.setAttribute("aria-expanded", String(open));
+      nav.classList.toggle("is-open", open);
+      document.documentElement.classList.toggle("menu-open", open);
+      if (open) nav.querySelector<HTMLElement>("a")?.focus();
+      else if (focusBack) btn.focus();
+    };
+    btn.addEventListener("click", () => set(btn.getAttribute("aria-expanded") !== "true"));
+    nav.addEventListener("click", (e) => {
+      const t = e.target as HTMLElement;
+      if (t.closest("a") || t === nav) set(false);
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && nav.classList.contains("is-open")) set(false, true);
+    });
+    window.matchMedia("(min-width: 1024px)").addEventListener("change", () => set(false));
+  }
+</script>
+
+<style>
+  .hdr {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--paper);
+    border-bottom: 1px solid color-mix(in srgb, var(--ink) 10%, transparent);
+  }
+  .hdr__in { height: var(--header-h); display: flex; align-items: center; gap: var(--s2); }
+  .hdr__brand { display: flex; align-items: center; gap: var(--s2); text-decoration: none; margin-right: auto; border-radius: 10px; }
+  .hdr__brand img { width: 48px; height: auto; }
+  .hdr__name { display: flex; flex-direction: column; font: 600 1rem/1.1 var(--face-display); letter-spacing: -0.01em; }
+  .hdr__name small { font: 400 0.8125rem/1.3 var(--face-body); color: var(--ink-soft); }
+
+  .hdr__nav ul { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--s1); }
+  .hdr__nav ul a {
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 var(--s2);
+    font: 600 var(--fs-sm)/1 var(--face-body); text-decoration: none; border-radius: 10px;
+    transition: background-color var(--dur-fast) var(--ease-out);
+  }
+  .hdr__nav ul a:hover { background: var(--sun-pale); }
+  .hdr__menu-call { display: none; }
+
+  .hdr__call {
+    display: none; align-items: center; gap: var(--s1);
+    min-height: 44px; padding: 0 var(--s4); border-radius: var(--radius);
+    background: var(--ink); color: var(--paper); text-decoration: none;
+    font: 600 var(--fs-sm)/1 var(--face-body);
+    transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  }
+  .hdr__call:hover { background: var(--blue); transform: translateY(-2px); }
+  .hdr__call:active { transform: scale(0.98); }
+
+  .hdr__icon {
+    display: inline-grid; place-items: center; width: 48px; height: 48px; flex: none;
+    border: 0; border-radius: 12px; background: transparent; color: var(--ink); cursor: pointer; padding: 0;
+  }
+  .hdr__icon--call { background: var(--ink); color: var(--paper); }
+  .hdr__icon:active { transform: scale(0.96); }
+  .hdr__toggle { display: none; }
+  .hdr__toggle-close { display: none; }
+  .hdr__toggle[aria-expanded="true"] .hdr__toggle-open { display: none; }
+  .hdr__toggle[aria-expanded="true"] .hdr__toggle-close { display: block; }
+
+  /* Phones and tablets: icon phone + menu; the list opens as a full-screen panel. Without scripts the list stays hidden (all content is on this page). */
+  @media (max-width: 1023.98px) {
+    :global(.js) .hdr__toggle { display: inline-grid; }
+    .hdr__nav {
+      position: fixed; inset: var(--header-h) 0 0 0; z-index: 49;
+      background: var(--paper); padding: var(--s5) var(--gutter);
+      display: none; flex-direction: column; gap: var(--s5);
+    }
+    .hdr__nav.is-open { display: flex; }
+    .hdr__nav ul { flex-direction: column; gap: 0; }
+    .hdr__nav ul a {
+      min-height: 64px; width: 100%; padding: 0; font: 800 var(--fs-lg)/1 var(--face-display);
+      border-bottom: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); border-radius: 0;
+    }
+    .hdr__menu-call {
+      display: flex; align-items: center; gap: var(--s2); min-height: 56px; padding: 0 var(--s4);
+      border-radius: var(--radius); background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 600;
+    }
+    .hdr__menu-call b { font-weight: 600; white-space: nowrap; }
+    :global(html.menu-open body) { overflow-y: hidden; }
+  }
+  @media (max-width: 359.98px) {
+    .hdr__name small { display: none; }
+  }
+  @media (min-width: 1024px) {
+    .hdr__brand img { width: 56px; }
+    .hdr__call { display: inline-flex; }
+    .hdr__icon--call { display: none; }
+    .hdr__nav { display: block; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hdr__call:hover, .hdr__call:active, .hdr__icon:active { transform: none; }
+  }
+</style>

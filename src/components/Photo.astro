@@ -1,0 +1,31 @@
+---
+// Client photo as responsive WebP (files from scripts/images.mjs). Relative paths: the page may live in a subfolder.
+interface Props {
+  name: string;
+  widths: number[];
+  ratio: [number, number];
+  alt: string;
+  sizes: string;
+  eager?: boolean;
+  priority?: boolean;
+  class?: string;
+  pos?: string;
+}
+const { name, widths, ratio, alt, sizes, eager = false, priority = false, class: cls, pos } = Astro.props;
+const max = widths[widths.length - 1];
+const srcset = widths.map((w) => `img/${name}-${w}.webp ${w}w`).join(", ");
+const h = Math.round((max * ratio[1]) / ratio[0]);
+---
+<img
+  class:list={["photo", cls]}
+  src={`img/${name}-${widths[Math.min(1, widths.length - 1)]}.webp`}
+  srcset={srcset}
+  sizes={sizes}
+  width={max}
+  height={h}
+  alt={alt}
+  loading={eager ? "eager" : "lazy"}
+  decoding="async"
+  fetchpriority={priority ? "high" : undefined}
+  style={pos ? `object-position:${pos}` : undefined}
+/>

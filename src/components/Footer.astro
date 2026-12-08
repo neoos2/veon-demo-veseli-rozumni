@@ -1,0 +1,67 @@
+---
+// White footer: logo, both addresses, phone, e-mail, socials (client.json); future pages as FutureLink.
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { places, phone, email, socials } from "../data/site";
+const future = ["Педагоги", "Новини", "Контакти", "Політика конфіденційності"];
+---
+<footer class="ftr">
+  <div class="container ftr__grid">
+    <a class="ftr__brand" href="#top" aria-label="Веселі та Розумні — на початок сторінки">
+      <img src="logo-256.webp" srcset="logo-256.webp 256w, logo-400.webp 400w" sizes="128px" width="256" height="239" alt="" loading="lazy" decoding="async" />
+    </a>
+
+    <div class="ftr__col">
+      <p class="ftr__h">Адреси</p>
+      <ul>
+        {places.map((p) => <li>{p.full}</li>)}
+      </ul>
+    </div>
+
+    <div class="ftr__col">
+      <p class="ftr__h">Зв'язок</p>
+      <ul>
+        <li>Тел.: <a href={phone.href}>{phone.label}</a></li>
+        <li>E-mail: <a href={`mailto:${email}`}>{email}</a></li>
+      </ul>
+      <ul class="ftr__social" aria-label="Соцмережі">
+        <li><a href={socials.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a></li>
+        <li><a href={socials.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a></li>
+        <li><a href={socials.youtube} target="_blank" rel="noopener" aria-label="YouTube"><Icon name="youtube" /></a></li>
+      </ul>
+    </div>
+
+    <div class="ftr__col">
+      <p class="ftr__h">Розділи</p>
+      <ul>
+        {future.map((f) => <li><FutureLink note="Розділ у розробці">{f}</FutureLink></li>)}
+      </ul>
+    </div>
+  </div>
+  <div class="container ftr__base">
+    <p>© Веселі та Розумні, 2013–2026</p>
+  </div>
+</footer>
+
+<style>
+  .ftr { background: var(--paper); padding-block: var(--s7) var(--s4); border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); }
+  .ftr__grid { display: grid; gap: var(--s5); }
+  .ftr__brand { width: 112px; border-radius: 12px; }
+  .ftr ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s1); }
+  .ftr__h { font: 600 var(--fs-sm)/1.2 var(--face-display); color: var(--ink-soft); margin-bottom: var(--s2); }
+  .ftr__col { font-size: var(--fs-sm); }
+  .ftr__col a { font-weight: 600; text-underline-offset: 4px; }
+  .ftr__col a:hover { color: var(--blue); }
+  .ftr__col :global(.future-link) { min-height: 32px; }
+  .ftr__social { display: flex !important; gap: var(--s1); margin-top: var(--s3) !important; }
+  .ftr__social a { display: grid; place-items: center; width: 48px; height: 48px; border: 2px solid var(--ink); border-radius: 12px; transition: background-color var(--dur-fast) var(--ease-out); }
+  .ftr__social a:hover { background: var(--sun); color: var(--ink); }
+  .ftr__base { margin-top: var(--s6); padding-top: var(--s3); border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); font-size: var(--fs-sm); color: var(--ink-soft); }
+  @media (min-width: 768px) {
+    .ftr__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (min-width: 1024px) {
+    .ftr__grid { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr) minmax(0, 3fr) minmax(0, 2fr); column-gap: var(--s5); }
+    .ftr__brand { width: 128px; }
+  }
+</style>

@@ -1,0 +1,75 @@
+---
+// Two addresses with the price next to each (R-003): same structure for both, route and phone. The only dark band.
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+import FutureLink from "./FutureLink.astro";
+import { places, phone, email } from "../data/site";
+---
+<Section id="visit" rec="R-003,W-R003" class="sec visit on-ink">
+  <div class="container">
+    <div class="sec__head">
+      <h2>Дві адреси у Львові</h2>
+      <p class="lede">Ціна залежить від адреси. Вартість переглядають раз на рік — ціну на поточний рік уточнюйте телефоном.</p>
+    </div>
+
+    <div class="places">
+      {places.map((p, i) => (
+        <article class="place" id={p.id} aria-labelledby={`${p.id}-t`}>
+          <div class="place__media">
+            {i === 0 ? (
+              <Photo name="liustra" widths={[384, 560, 768]} ratio={[1, 1]} alt="Люстра з кольорових літер латинки на стелі садочка на Кармалюка" sizes="(min-width: 1024px) 560px, 92vw" pos="50% 38%" />
+            ) : (
+              <div class="place__type" aria-hidden="true"><span>170б</span><small>Замарстинівська</small></div>
+            )}
+          </div>
+          <h3 id={`${p.id}-t`}>{p.street}</h3>
+          <p class="place__addr">{p.full}</p>
+          <p class="place__price"><span class="place__sum">{p.price}</span> <span class="place__unit">грн на місяць</span></p>
+          <div class="place__actions">
+            <a class="btn btn--sun" href={p.route} target="_blank" rel="noopener"><Icon name="route" />Прокласти маршрут</a>
+            <a class="btn btn--line" href={phone.href}><Icon name="phone" />Зателефонувати</a>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="visit__more">
+      <p>Тел.: <a href={phone.href}>{phone.label}</a></p>
+      <p>E-mail: <a href={`mailto:${email}`}>{email}</a></p>
+      <FutureLink note="Розділ у розробці">Усі ціни і що входить у вартість</FutureLink>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .visit .lede { color: var(--sun-pale); }
+  .places { display: grid; gap: var(--s7); }
+  .place { display: grid; gap: var(--s3); align-content: start; }
+  .place__media { margin-bottom: var(--s2); }
+  .place__media :global(.photo), .place__type { aspect-ratio: 16 / 10; border-radius: var(--radius-lg); }
+  .place__type {
+    display: grid; align-content: center; justify-items: start; padding: var(--s5);
+    background: var(--sun); color: var(--ink);
+  }
+  .place__type span { font: 800 clamp(4.5rem, 3rem + 8vw, 9rem)/0.9 var(--face-display); letter-spacing: -0.05em; }
+  .place__type small { font: 600 var(--fs-lg)/1.2 var(--face-display); }
+  h3 { font-size: var(--fs-h2); font-weight: 800; }
+  .place__addr { color: var(--sun-pale); }
+  .place__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s1) var(--s2); padding-block: var(--s2); border-top: 2px solid color-mix(in srgb, var(--paper) 30%, transparent); }
+  .place__sum { font: 800 clamp(3rem, 2rem + 4vw, 5.5rem)/1 var(--face-display); letter-spacing: -0.04em; color: var(--sun); }
+  .place__unit { font-size: var(--fs-base); }
+  .place__actions { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  .place__actions .btn { flex: 1 1 220px; }
+
+  .visit__more {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s6);
+    margin-top: var(--s7); padding-top: var(--s4); border-top: 2px solid color-mix(in srgb, var(--paper) 30%, transparent);
+  }
+  .visit__more a { color: var(--paper); font-weight: 600; text-underline-offset: 4px; display: inline-flex; align-items: center; min-height: 44px; }
+  .visit__more a:hover { color: var(--sun); }
+  @media (min-width: 1024px) {
+    .places { grid-template-columns: 1fr 1fr; column-gap: var(--s6); }
+    .place__actions .btn { flex: 0 1 auto; }
+  }
+</style>

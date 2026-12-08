@@ -1,0 +1,76 @@
+---
+// What happens during the day: English gets the largest area, three denser rows below (texts from the client's homepage).
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import Icon from "./Icon.astro";
+import { phone } from "../data/site";
+
+const rows = [
+  { title: "Логіка та математика", text: "Цікаві заняття з логічного мислення та основ математики, розвиток уяви і навичок вирішувати практичні задачі.", photo: "aplikatsiia", alt: "Діти за столом вирізають і клеять кольоровий папір" },
+  { title: "Підготовка до школи", text: "Щоденні заняття для дітей 5–6 років відповідно до державної програми.", photo: "maliuvannia", alt: "Діти малюють олівцями спіралі на аркушах" },
+  { title: "Спорт і рухливі ігри", text: "Двічі на тиждень — заняття бойовими мистецтвами. Багато гуляємо й активно рухаємося.", photo: "prohulianka", alt: "Група дітей у світловідбивних жилетах на прогулянці серед дерев" },
+];
+---
+<Section id="day" class="sec day">
+  <div class="container">
+    <div class="day__lead">
+      <div class="day__media" data-reveal>
+        <Photo name="anhliiska" widths={[480, 720, 960]} ratio={[3, 4]} alt="Діти біля стіни з англійською абеткою, календарем і плакатом «Helping Hands»" sizes="(min-width: 1024px) 460px, 88vw" />
+      </div>
+      <div class="day__copy">
+        <h2>Половина дня&nbsp;— англійською</h2>
+        <p class="day__big"><span class="day__pct">50%</span> часу в садочку діти спілкуються англійською з сертифікованими педагогами.</p>
+        <p class="lede">Формуємо невимушене англомовне середовище, у якому англійська — звична частина дня.</p>
+        <a class="go" href={phone.href}><Icon name="phone" size={20} />Запитати про англійську</a>
+      </div>
+    </div>
+
+    <ul class="day__list">
+      {rows.map((r, i) => (
+        <li class="day__row" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+          <div class="day__thumb">
+            <Photo name={r.photo} widths={[384, 560]} ratio={[1, 1]} alt={r.alt} sizes="(min-width: 768px) 240px, 112px" />
+          </div>
+          <div class="day__words">
+            <h3>{r.title}</h3>
+            <p>{r.text}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .day { background: var(--paper); }
+  .day__lead { display: grid; gap: var(--s5); margin-bottom: var(--s7); }
+  .day__media { max-width: 460px; }
+  .day__media :global(.photo) { aspect-ratio: 3 / 4; }
+  .day__copy { display: grid; gap: var(--s4); align-content: center; }
+  .day__big { font: 600 var(--fs-lg)/1.3 var(--face-display); max-width: 30ch; }
+  .day__pct { display: block; font-size: clamp(4.5rem, 3rem + 7vw, 10rem); font-weight: 800; line-height: .9; letter-spacing: -0.05em; color: var(--blue); }
+
+  .day__list { list-style: none; margin: 0; padding: 0; display: grid; }
+  .day__row {
+    display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: var(--s4); align-items: start;
+    padding-block: var(--s4); border-top: 2px solid var(--ink);
+  }
+  .day__row:last-child { border-bottom: 2px solid var(--ink); }
+  .day__thumb :global(.photo) { aspect-ratio: 1; border-radius: var(--radius); }
+  .day__row h3 { font-size: var(--fs-lg); margin-bottom: var(--s1); }
+  .day__row p { color: var(--ink-soft); max-width: 44ch; }
+
+  @media (min-width: 768px) {
+    .day__row { grid-template-columns: 240px minmax(0, 1fr); gap: var(--s5); align-items: center; }
+    .day__row h3 { font-size: clamp(1.5rem, 1rem + 1.2vw, 2.25rem); }
+  }
+  /* Desktop: photo on columns 1–5, copy on 7–12; rows are denser and full width. */
+  @media (min-width: 1024px) {
+    .day__lead { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s4); margin-bottom: var(--s8); }
+    .day__media { grid-column: 1 / span 5; max-width: none; }
+    .day__copy { grid-column: 7 / span 6; }
+    .day__row { grid-template-columns: 240px minmax(0, 1fr) minmax(0, 1fr); column-gap: var(--s6); }
+    .day__words { display: contents; }
+    .day__row h3 { margin: 0; }
+  }
+</style>

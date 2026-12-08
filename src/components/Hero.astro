@@ -1,0 +1,153 @@
+---
+// First screen (R-001): sun field, H1, facts, phone, two addresses and the age ruler 2→6 (anchors to the groups).
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { phone, places, groups } from "../data/site";
+
+const ages = [2, 3, 4, 5, 6].map((v, i) => {
+  const g = groups.find((x) => v >= x.from && v < x.to) ?? groups[groups.length - 1];
+  return { v, i, g, unit: v < 5 ? "роки" : "років" };
+});
+---
+<Section id="hero" rec="R-001,GA-R001,MA-R001,W-R001" class="hero">
+  <div class="hero__field">
+    <div class="container hero__grid">
+      <div class="hero__main">
+        <h1>Приватний садочок у&nbsp;Львові, де половина дня&nbsp;— англійською</h1>
+        <ul class="hero__facts">
+          <li>З 2013 року</li>
+          <li>4 групи від 2 до 6 років</li>
+          <li>до 12 дітей у групі</li>
+        </ul>
+        <div class="hero__cta">
+          <a class="btn btn--ink hero__call" href={phone.href}>
+            <Icon name="phone" />
+            <span>Зателефонувати</span>
+            <span class="hero__num">{phone.label}</span>
+          </a>
+        </div>
+        <div class="hero__places">
+          <p class="hero__label" id="hero-places">Дві адреси, ціни поруч:</p>
+          <ul aria-labelledby="hero-places">
+            {places.map((p) => (
+              <li><a class="chip" href={`#${p.id}`}><Icon name="route" size={20} />{p.street}</a></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="ruler" role="group" aria-labelledby="ruler-title">
+        <p class="ruler__title" id="ruler-title">Скільки років дитині?</p>
+        <ol class="ruler__scale">
+          {ages.map((a) => (
+            <li style={`--i:${a.i}`}>
+              <a class={`tick tick--${a.g.key}`} href={`#group-${a.g.key}`} aria-label={`${a.v} ${a.unit} — група «${a.g.name}»`}>
+                <span class="tick__bar" aria-hidden="true"></span>
+                <span class="tick__num" data-v={a.v} aria-hidden="true"></span>
+                <span class="tick__txt" aria-hidden="true">{a.unit}<b>{a.g.name}</b></span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<script>
+  // The ruler bars grow once; after that the animation is dropped so later relayouts never replay it.
+  document.querySelector(".ruler")?.addEventListener("animationend", (e) => {
+    (e.target as HTMLElement).style.animation = "none";
+  });
+</script>
+
+<style>
+  .hero { padding: 0; }
+  .hero__field { background: var(--sun); padding-block: var(--s5) var(--s5); }
+  .hero__grid { display: grid; gap: var(--s5); }
+  .hero__main { display: grid; gap: var(--s4); align-content: start; }
+  h1 { text-wrap: balance; font-size: var(--fs-h1); font-weight: 800; line-height: 1.04; letter-spacing: -0.03em; max-width: 15ch; }
+  .hero__facts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); font-weight: 600; }
+  .hero__facts li { display: inline-flex; align-items: center; gap: var(--s3); }
+  .hero__facts { flex-direction: column; }
+  .hero__facts li::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--ink); flex: none; }
+  .hero__call { width: 100%; flex-wrap: wrap; column-gap: var(--s2); row-gap: 2px; padding-block: var(--s2); }
+  .hero__call span { white-space: nowrap; }
+  .hero__num { font-weight: 400; opacity: .88; }
+  .hero__places { display: grid; gap: var(--s1); }
+  .hero__label { font-size: var(--fs-sm); color: var(--ink); }
+  .hero__places ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s1); }
+  .chip {
+    display: inline-flex; align-items: center; gap: var(--s1); min-height: 48px; padding: 0 var(--s3) 0 var(--s2);
+    border: 2px solid var(--ink); border-radius: 999px; text-decoration: none; font-weight: 600;
+    transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  }
+  .chip:hover { background: var(--paper); }
+  .chip:active { transform: scale(0.98); }
+
+  /* Age ruler: phones — horizontal, five 56+ px ticks. */
+  .ruler { display: grid; gap: var(--s2); }
+  .ruler__title { font: 600 var(--fs-base)/1.2 var(--face-display); }
+  .ruler__scale { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(56px, 1fr)); }
+  .tick {
+    position: relative; display: grid; justify-items: start; align-content: end; gap: 2px;
+    min-height: 88px; padding: var(--s1) var(--s1) var(--s3); text-decoration: none; border-radius: 10px;
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .tick:hover { background: color-mix(in srgb, var(--paper) 55%, transparent); }
+  .tick:active { transform: scale(0.98); }
+  .tick__num { font: 800 var(--fs-num)/0.9 var(--face-display); letter-spacing: -0.04em; }
+  .tick__num::after { content: attr(data-v); }
+  .tick__txt { font-size: 0.8125rem; line-height: 1.2; }
+  .tick__txt b { display: none; }
+  .tick__bar {
+    position: absolute; left: 0; right: 2px; bottom: 0; height: 10px; border-radius: 2px;
+    background: var(--bar); transform-origin: left center;
+    animation: grow-x 400ms var(--ease-out) backwards; animation-delay: calc(var(--i) * 60ms);
+  }
+  .tick--sonechka { --bar: var(--g-sonechka); }
+  .tick--smaylyky { --bar: var(--g-smaylyky); }
+  .tick--veselyata { --bar: var(--g-veselyata); }
+  .tick--rozumnyky { --bar: var(--g-rozumnyky); }
+  @keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+
+
+  @media (min-width: 560px) {
+    .hero__call { width: auto; padding-inline: var(--s5); }
+    .tick__txt b { display: block; font-weight: 600; }
+    .hero__facts { flex-direction: row; }
+    .hero__facts li:first-child::before { display: none; }
+  }
+  @media (min-width: 768px) {
+    .hero__field { padding-block: var(--s6); }
+  }
+
+  /* Desktop: H1 on columns 1–8, vertical ruler on columns 10–12, growing upwards. */
+  @media (min-width: 1024px) {
+    .hero__field { padding-block: var(--s7); }
+    .hero__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s4); align-items: start; }
+    .hero__main { grid-column: 1 / span 8; gap: var(--s5); }
+    .hero__facts { font-size: var(--fs-lg); }
+    .hero__cta { padding-top: var(--s1); }
+    .ruler { grid-column: 10 / span 3; }
+    .ruler__scale { grid-template-columns: none; display: flex; flex-direction: column-reverse; }
+    .tick {
+      grid-template-columns: 56px auto; align-items: center; justify-items: start; column-gap: var(--s4);
+      min-height: 84px; padding: 0 var(--s2) 0 28px; border-radius: 0 12px 12px 0;
+    }
+    .tick__num { grid-row: 1; grid-column: 1; }
+    .tick__txt { grid-row: 1; grid-column: 2; font-size: var(--fs-sm); }
+    .tick__bar {
+      left: 0; top: 0; bottom: 0; right: auto; width: 12px; height: auto; border-radius: 0;
+      transform-origin: center bottom; animation-name: grow-y; animation-duration: 600ms;
+    }
+    li:last-child .tick__bar { border-radius: 6px 6px 0 0; }
+    li:first-child .tick__bar { border-radius: 0 0 6px 6px; }
+    .tick::before { content: ""; position: absolute; left: 12px; top: 0; width: 10px; height: 2px; background: var(--ink); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .tick__bar { animation: none; }
+    .tick:active, .chip:active { transform: none; }
+  }
+</style>

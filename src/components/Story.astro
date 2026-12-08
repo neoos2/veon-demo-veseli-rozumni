@@ -1,0 +1,39 @@
+---
+// Who is behind the kindergarten (C-001): one big sentence, the founders' names, a photo of a teacher.
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import FutureLink from "./FutureLink.astro";
+---
+<Section id="story" class="sec story">
+  <div class="container story__grid">
+    <div class="story__copy">
+      <h2>З 2013 року&nbsp;— садочок двох мам</h2>
+      <p class="story__big">4 жовтня 2013 року дві мами відкрили садочок для своїх п'ятьох дітей.</p>
+      <p class="story__names"><strong>Оксана Гадзецька</strong> та <strong>Ілона Сайко</strong> — засновниці «Веселих та Розумних». Відтоді це один із найперших приватних садочків у Львові.</p>
+      <FutureLink note="Розділ у розробці">Історія садочка повністю</FutureLink>
+    </div>
+    <figure class="story__media" data-reveal>
+      <Photo name="akula" widths={[480, 720]} ratio={[3, 4]} alt="Вихователька сміється в «пащі» надувної акули" sizes="(min-width: 1024px) 400px, 70vw" />
+      <figcaption>Веселі — це і про дорослих теж.</figcaption>
+    </figure>
+  </div>
+</Section>
+
+<style>
+  .story { background: var(--sun-pale); }
+  .story__grid { display: grid; gap: var(--s6); }
+  .story__copy { display: grid; gap: var(--s4); align-content: center; justify-items: start; }
+  .story h2 { font-size: var(--fs-lg); font-weight: 600; letter-spacing: -0.01em; }
+  .story__big { font: 800 clamp(1.75rem, 1.1rem + 2.6vw, 3.5rem)/1.1 var(--face-display); letter-spacing: -0.025em; max-width: 20ch; }
+  .story__names { font-size: var(--fs-base); color: var(--ink-soft); max-width: 40ch; }
+  .story__names strong { color: var(--ink); font-weight: 600; }
+  .story__media { margin: 0; max-width: 400px; display: grid; gap: var(--s2); }
+  .story__media :global(.photo) { aspect-ratio: 3 / 4; }
+  figcaption { font-size: var(--fs-sm); color: var(--ink-soft); }
+  @media (min-width: 1024px) {
+    .story__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s4); align-items: center; }
+    .story__copy { grid-column: 1 / span 7; }
+    .story__names { font-size: var(--fs-lg); line-height: 1.45; }
+    .story__media { grid-column: 9 / span 4; justify-self: end; width: 100%; }
+  }
+</style>
